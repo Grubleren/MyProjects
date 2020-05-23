@@ -1,0 +1,8 @@
+Build 6:
+Test.txt sol3: 3 sec
+smm           40 sec
+smm1          80 sec
+Build 11:
+Test.txt sol3: 3 sec
+smm	      16 sec release 7 sec
+smm1          26 sec

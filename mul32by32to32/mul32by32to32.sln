@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mul32by32to32", "mul32by32to32\mul32by32to32.vcproj", "{A37DA522-1555-4886-9B5F-BD3FF1640E28}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Type22x0 - Windows CE 7.0 (ARMv4I) = Debug|Type22x0 - Windows CE 7.0 (ARMv4I)
+		Release|Type22x0 - Windows CE 7.0 (ARMv4I) = Release|Type22x0 - Windows CE 7.0 (ARMv4I)
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Debug|Type22x0 - Windows CE 7.0 (ARMv4I).ActiveCfg = Debug|Type22x0 - Windows CE 7.0 (ARMv4I)
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Debug|Type22x0 - Windows CE 7.0 (ARMv4I).Build.0 = Debug|Type22x0 - Windows CE 7.0 (ARMv4I)
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Debug|Type22x0 - Windows CE 7.0 (ARMv4I).Deploy.0 = Debug|Type22x0 - Windows CE 7.0 (ARMv4I)
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Release|Type22x0 - Windows CE 7.0 (ARMv4I).ActiveCfg = Release|Type22x0 - Windows CE 7.0 (ARMv4I)
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Release|Type22x0 - Windows CE 7.0 (ARMv4I).Build.0 = Release|Type22x0 - Windows CE 7.0 (ARMv4I)
+		{A37DA522-1555-4886-9B5F-BD3FF1640E28}.Release|Type22x0 - Windows CE 7.0 (ARMv4I).Deploy.0 = Release|Type22x0 - Windows CE 7.0 (ARMv4I)
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

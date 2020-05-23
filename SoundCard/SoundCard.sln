@@ -1,0 +1,61 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoundCardControlNT", "NT\SoundCardControl\SoundCardControlNT.csproj", "{876D6779-9614-46BC-A714-5079F1964FBE}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53} = {A45A065B-8D2D-434B-93D9-E3D37518CB53}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SoundCardWin32NT", "NT\SoundCardWin32\SoundCardWin32.vcxproj", "{A45A065B-8D2D-434B-93D9-E3D37518CB53}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|Mixed Platforms = Debug|Mixed Platforms
+		Debug|Pocket PC 2003 (ARMV4) = Debug|Pocket PC 2003 (ARMV4)
+		Debug|Smartphone 2003 (ARMV4) = Debug|Smartphone 2003 (ARMV4)
+		Debug|Type22x0 - Windows CE 5.0 (ARMV4I) = Debug|Type22x0 - Windows CE 5.0 (ARMV4I)
+		Debug|Win32 = Debug|Win32
+		Release|Any CPU = Release|Any CPU
+		Release|Mixed Platforms = Release|Mixed Platforms
+		Release|Pocket PC 2003 (ARMV4) = Release|Pocket PC 2003 (ARMV4)
+		Release|Smartphone 2003 (ARMV4) = Release|Smartphone 2003 (ARMV4)
+		Release|Type22x0 - Windows CE 5.0 (ARMV4I) = Release|Type22x0 - Windows CE 5.0 (ARMV4I)
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Pocket PC 2003 (ARMV4).ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Smartphone 2003 (ARMV4).ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Debug|Win32.ActiveCfg = Debug|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Pocket PC 2003 (ARMV4).ActiveCfg = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Smartphone 2003 (ARMV4).ActiveCfg = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Release|Any CPU
+		{876D6779-9614-46BC-A714-5079F1964FBE}.Release|Win32.ActiveCfg = Release|Any CPU
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Any CPU.ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Mixed Platforms.ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Pocket PC 2003 (ARMV4).ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Smartphone 2003 (ARMV4).ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Debug|Win32.ActiveCfg = Debug|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Any CPU.ActiveCfg = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Mixed Platforms.ActiveCfg = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Mixed Platforms.Build.0 = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Pocket PC 2003 (ARMV4).ActiveCfg = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Smartphone 2003 (ARMV4).ActiveCfg = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Release|Win32
+		{A45A065B-8D2D-434B-93D9-E3D37518CB53}.Release|Win32.ActiveCfg = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(DPCodeReviewSolutionGUID) = preSolution
+		DPCodeReviewSolutionGUID = {00000000-0000-0000-0000-000000000000}
+	EndGlobalSection
+EndGlobal

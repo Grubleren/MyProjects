@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="OctaveFilters">
+</Property><Property Name="Solution File" Value="C:\My Projects\OctaveFilters\OctaveFilters.sln">
+</Property><Property Name="Date" Value="20. september 2013">
+</Property><Property Name="Time" Value="09:47">
+</Property></Properties><Event ErrorLevel="0" Project="" Source="OctaveFilters.sln" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters.sln">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\OctaveFilters.csproj" Description="Project file successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\OctaveFilters.csproj">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Form1.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Form1.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Form1.Designer.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Form1.Designer.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Program.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Program.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Properties\AssemblyInfo.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Properties\AssemblyInfo.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Properties\Resources.Designer.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Properties\Resources.Designer.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Properties\Settings.Designer.cs" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Properties\Settings.Designer.cs">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Properties\Settings.settings" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Properties\Settings.settings">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Form1.resx" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Form1.resx">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\Properties\Resources.resx" Description="File successfully backed up as C:\My Projects\OctaveFilters\Backup\OctaveFilters\Properties\Resources.resx">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\OctaveFilters.csproj" Description="Project converted successfully">
+</Event><Event ErrorLevel="3" Project="OctaveFilters" Source="OctaveFilters\OctaveFilters.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="OctaveFilters.sln" Description="Solution converted successfully">
+</Event><Event ErrorLevel="3" Project="" Source="OctaveFilters.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="OctaveFilters" Source="OctaveFilters\OctaveFilters.csproj" Description="Scan complete: Upgrade not required for project files.">
+</Event></UpgradeLog>

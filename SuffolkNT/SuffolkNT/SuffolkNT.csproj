@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D8D1F711-35C6-47CD-A8F0-4BCA6BFCD481}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SuffolkNT</RootNamespace>
+    <AssemblyName>SuffolkNT</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\SuffolkMono\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Suffolk.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Suffolk.Designer.cs">
+      <DependentUpon>Suffolk.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Suffolk\Allocator.cs" />
+    <Compile Include="Suffolk\AWeighting.cs" />
+    <Compile Include="Suffolk\BiQuad.cs" />
+    <Compile Include="Suffolk\ButterworthFilter.cs" />
+    <Compile Include="Suffolk\Complex.cs" />
+    <Compile Include="Suffolk\CPBFilterbank.cs" />
+    <Compile Include="Suffolk\CWeighting.cs" />
+    <Compile Include="Suffolk\Detectors.cs" />
+    <Compile Include="Suffolk\Fft.cs" />
+    <Compile Include="Suffolk\FFTClass.cs" />
+    <Compile Include="Suffolk\FilterType.cs" />
+    <Compile Include="Suffolk\Generator.cs" />
+    <Compile Include="Suffolk\IIRFactory.cs" />
+    <Compile Include="Suffolk\Iirfilter.cs" />
+    <Compile Include="Suffolk\ILANCom.cs" />
+    <Compile Include="Suffolk\ISoundCard.cs" />
+    <Compile Include="Suffolk\LANCom.cs" />
+    <Compile Include="Suffolk\LeqDetector.cs" />
+    <Compile Include="Suffolk\LeqDetectorBank.cs" />
+    <Compile Include="Suffolk\Machine.cs" />
+    <Compile Include="Suffolk\MyBaseClass.cs" />
+    <Compile Include="Suffolk\MyClass.cs" />
+    <Compile Include="Suffolk\OctaveFilterType.cs" />
+    <Compile Include="Suffolk\PeakDetector.cs" />
+    <Compile Include="Suffolk\PeakDetectorBank.cs" />
+    <Compile Include="Suffolk\Random.cs" />
+    <Compile Include="Suffolk\Resampling48_51.cs" />
+    <Compile Include="Suffolk\RMSDetector.cs" />
+    <Compile Include="Suffolk\RMSDetectorBank.cs" />
+    <Compile Include="Suffolk\Simulator.cs" />
+    <Compile Include="Suffolk\SoundCard.cs" />
+    <Compile Include="Suffolk\SpectrumView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Suffolk\Squarer.cs" />
+    <Compile Include="Suffolk\SquarerBank.cs" />
+    <Compile Include="Suffolk\Upsampling.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Suffolk.resx">
+      <DependentUpon>Suffolk.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

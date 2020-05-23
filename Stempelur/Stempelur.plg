@@ -1,0 +1,37 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: Stempelur - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\WINDOWS\TEMP\RSP3193.TMP" with contents
+[
+/nologo /MD /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /Fp"Release/Stempelur.pch" /Yu"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"C:\Program Files\DevStudio\MyProjects\Stempelur\StempelurView.cpp"
+]
+Creating command line "cl.exe @C:\WINDOWS\TEMP\RSP3193.TMP" 
+Creating temporary file "C:\WINDOWS\TEMP\RSP3194.TMP" with contents
+[
+/nologo /subsystem:windows /incremental:no /pdb:"Release/Stempelur.pdb" /machine:I386 /out:"Release/Stempelur.exe" 
+".\Release\MainFrm.obj"
+".\Release\StdAfx.obj"
+".\Release\Stempelur.obj"
+".\Release\StempelurDoc.obj"
+".\Release\StempelurView.obj"
+".\Release\Stempelur.res"
+]
+Creating command line "link.exe @C:\WINDOWS\TEMP\RSP3194.TMP"
+<h3>Output Window</h3>
+Compiling...
+StempelurView.cpp
+Linking...
+
+
+
+<h3>Results</h3>
+Stempelur.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

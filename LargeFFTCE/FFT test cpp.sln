@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual Studio 2005
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FFT test cpp", "FFT test cpp\FFT test cpp.vcproj", "{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Type22x0 - Windows CE 5.0 (ARMV4I) = Debug|Type22x0 - Windows CE 5.0 (ARMV4I)
+		Release|Type22x0 - Windows CE 5.0 (ARMV4I) = Release|Type22x0 - Windows CE 5.0 (ARMV4I)
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Debug|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Debug|Type22x0 - Windows CE 5.0 (ARMV4I)
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Debug|Type22x0 - Windows CE 5.0 (ARMV4I).Build.0 = Debug|Type22x0 - Windows CE 5.0 (ARMV4I)
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Debug|Type22x0 - Windows CE 5.0 (ARMV4I).Deploy.0 = Debug|Type22x0 - Windows CE 5.0 (ARMV4I)
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Release|Type22x0 - Windows CE 5.0 (ARMV4I).ActiveCfg = Release|Type22x0 - Windows CE 5.0 (ARMV4I)
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Release|Type22x0 - Windows CE 5.0 (ARMV4I).Build.0 = Release|Type22x0 - Windows CE 5.0 (ARMV4I)
+		{D3C3BF3D-427F-4A09-BEE6-4AA875D7D773}.Release|Type22x0 - Windows CE 5.0 (ARMV4I).Deploy.0 = Release|Type22x0 - Windows CE 5.0 (ARMV4I)
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

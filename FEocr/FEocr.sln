@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FEocr", "FEocr\FEocr.csproj", "{32350FC0-B98E-4091-8FFF-1A2DCFDAE4DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RemoveWhiteLines", "RemoveWhiteLines\RemoveWhiteLines.csproj", "{C0A07C90-2FDE-4875-9FF7-177AFA02AC2E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{32350FC0-B98E-4091-8FFF-1A2DCFDAE4DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32350FC0-B98E-4091-8FFF-1A2DCFDAE4DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32350FC0-B98E-4091-8FFF-1A2DCFDAE4DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32350FC0-B98E-4091-8FFF-1A2DCFDAE4DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0A07C90-2FDE-4875-9FF7-177AFA02AC2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0A07C90-2FDE-4875-9FF7-177AFA02AC2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0A07C90-2FDE-4875-9FF7-177AFA02AC2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0A07C90-2FDE-4875-9FF7-177AFA02AC2E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

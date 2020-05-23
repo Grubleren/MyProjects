@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsFormsApplication3", "WindowsFormsApplication3\WindowsFormsApplication3.csproj", "{9F903BE9-9B4F-4F42-935F-1D379EB3D43A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9F903BE9-9B4F-4F42-935F-1D379EB3D43A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F903BE9-9B4F-4F42-935F-1D379EB3D43A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F903BE9-9B4F-4F42-935F-1D379EB3D43A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F903BE9-9B4F-4F42-935F-1D379EB3D43A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

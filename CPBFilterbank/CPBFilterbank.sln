@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ButterworthFilter", "ButterworthFilter\ButterworthFilter.csproj", "{77BFBCAA-815E-41F1-8962-5492BBE59F11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilterBank", "Filterbank\FilterBank.csproj", "{9C388166-4634-48FD-ACA6-7961DE14426A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CPBFilterBank", "CPBFilterBank\CPBFilterBank.csproj", "{6E8159B2-3BCB-43C4-A85C-A48CA635E07E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D464F5D-FB5C-4DD4-95CB-577D316B691E} = {6D464F5D-FB5C-4DD4-95CB-577D316B691E}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ButterworthFilter-Test", "ButterworthFilter-Test\ButterworthFilter-Test.csproj", "{6D464F5D-FB5C-4DD4-95CB-577D316B691E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77BFBCAA-815E-41F1-8962-5492BBE59F11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77BFBCAA-815E-41F1-8962-5492BBE59F11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77BFBCAA-815E-41F1-8962-5492BBE59F11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77BFBCAA-815E-41F1-8962-5492BBE59F11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C388166-4634-48FD-ACA6-7961DE14426A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C388166-4634-48FD-ACA6-7961DE14426A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C388166-4634-48FD-ACA6-7961DE14426A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C388166-4634-48FD-ACA6-7961DE14426A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E8159B2-3BCB-43C4-A85C-A48CA635E07E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E8159B2-3BCB-43C4-A85C-A48CA635E07E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E8159B2-3BCB-43C4-A85C-A48CA635E07E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E8159B2-3BCB-43C4-A85C-A48CA635E07E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D464F5D-FB5C-4DD4-95CB-577D316B691E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D464F5D-FB5C-4DD4-95CB-577D316B691E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D464F5D-FB5C-4DD4-95CB-577D316B691E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D464F5D-FB5C-4DD4-95CB-577D316B691E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

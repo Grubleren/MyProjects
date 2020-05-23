@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpellAndSpeak", "SpellAndSpeak\SpellAndSpeak.csproj", "{98FAE296-36B0-452B-B7AC-2E3136FA9C24}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A810B972-48C1-4FF9-901E-3FC46D6F5312} = {A810B972-48C1-4FF9-901E-3FC46D6F5312}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trigger", "Trigger\Trigger.csproj", "{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WordRecorder", "WordRecorder\WordRecorder.csproj", "{613C8389-8465-4FEC-8137-F3DFBD4B5B82}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9} = {2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompareWords", "CompareWords\CompareWords.csproj", "{A810B972-48C1-4FF9-901E-3FC46D6F5312}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9} = {2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}
+		{613C8389-8465-4FEC-8137-F3DFBD4B5B82} = {613C8389-8465-4FEC-8137-F3DFBD4B5B82}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "recognise", "recognise\recognise.csproj", "{632FFFDA-EE57-46B1-B50D-00088D49BB26}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contour", "Contour\Contour.csproj", "{88CC0EEB-413D-4828-824E-F20197FB618C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{98FAE296-36B0-452B-B7AC-2E3136FA9C24}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98FAE296-36B0-452B-B7AC-2E3136FA9C24}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98FAE296-36B0-452B-B7AC-2E3136FA9C24}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98FAE296-36B0-452B-B7AC-2E3136FA9C24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CBC935D-EDD9-4693-A2A1-7CF75526CFA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{613C8389-8465-4FEC-8137-F3DFBD4B5B82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{613C8389-8465-4FEC-8137-F3DFBD4B5B82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{613C8389-8465-4FEC-8137-F3DFBD4B5B82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{613C8389-8465-4FEC-8137-F3DFBD4B5B82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A810B972-48C1-4FF9-901E-3FC46D6F5312}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A810B972-48C1-4FF9-901E-3FC46D6F5312}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A810B972-48C1-4FF9-901E-3FC46D6F5312}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A810B972-48C1-4FF9-901E-3FC46D6F5312}.Release|Any CPU.Build.0 = Release|Any CPU
+		{632FFFDA-EE57-46B1-B50D-00088D49BB26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{632FFFDA-EE57-46B1-B50D-00088D49BB26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{632FFFDA-EE57-46B1-B50D-00088D49BB26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{632FFFDA-EE57-46B1-B50D-00088D49BB26}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88CC0EEB-413D-4828-824E-F20197FB618C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88CC0EEB-413D-4828-824E-F20197FB618C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88CC0EEB-413D-4828-824E-F20197FB618C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88CC0EEB-413D-4828-824E-F20197FB618C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

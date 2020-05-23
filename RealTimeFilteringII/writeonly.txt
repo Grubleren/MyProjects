@@ -1,0 +1,153 @@
+#include "stdafx.h"
+#include "ippImport.h"
+
+LPDIRECTSOUND8 pDS;
+LPDIRECTSOUNDBUFFER  pDSBuffer;
+DSBUFFERDESC DSBufferDesc;
+WAVEFORMATEX waveOut;
+
+HANDLE thread;
+HRESULT result;
+int L = 1000;
+
+short* inp;
+
+int nBuffer = 10;
+int bufferLength;
+DWORD i2;
+DWORD i3;
+BOOL running;
+int count;
+FILE*fp;
+double PI = 4 * atan(1.0);
+double phi;
+
+DLLEXPORT BOOL DLLCALL Init(int P, double* h, int fs)
+{
+	inp = (short*)malloc(L * 2);
+	for (int i = 0; i < L; i++)
+	{
+		inp[i] = 0;
+	}
+
+	result = DirectSoundCreate8(NULL, &pDS, NULL);
+
+	if (result != S_OK)
+		return FALSE;
+
+	waveOut.wFormatTag = WAVE_FORMAT_PCM;
+	waveOut.nSamplesPerSec = fs;
+	waveOut.nChannels = 1;
+	waveOut.nBlockAlign = 2 * waveOut.nChannels;
+	waveOut.nAvgBytesPerSec = fs * waveOut.nBlockAlign;
+	waveOut.wBitsPerSample = 8 * waveOut.nBlockAlign / waveOut.nChannels;
+	waveOut.cbSize = sizeof(WAVEFORMATEX);
+
+	bufferLength = L * waveOut.nBlockAlign;
+
+	memset(&DSBufferDesc, 0, sizeof(DSBUFFERDESC));
+	DSBufferDesc.dwBufferBytes = bufferLength * nBuffer;
+	DSBufferDesc.dwFlags = DSBCAPS_GLOBALFOCUS;
+	DSBufferDesc.dwSize = sizeof(DSBUFFERDESC);
+	DSBufferDesc.guid3DAlgorithm = GUID_NULL;
+	DSBufferDesc.lpwfxFormat = &waveOut;
+
+	pDS->SetCooperativeLevel(GetDesktopWindow(), DSSCL_PRIORITY);
+
+	result = pDS->CreateSoundBuffer(&DSBufferDesc, &pDSBuffer, NULL);
+
+	if (result != S_OK)
+		return FALSE;
+
+	return true;
+}
+
+DLLEXPORT void DLLCALL Free()
+{
+
+}
+
+DLLEXPORT void DLLCALL Start()
+{
+
+	thread = CreateThread(NULL, 0, Go, NULL, 0, NULL);
+	running = TRUE;
+
+}
+
+DLLEXPORT void DLLCALL Stop()
+{
+	running = FALSE;
+}
+
+DWORD WINAPI Go(void* data) {
+	count = 0;
+	fopen_s(&fp, "c:/users/jhee/dump.txt", "w");
+	result = pDSBuffer->Play(0, 0, DSBPLAY_LOOPING);
+
+	if (result != S_OK)
+		return FALSE;
+
+	while (running)
+		Wait();
+
+	return 0;
+}
+
+int AdjustPos(int i)
+{
+	if (i < 0)
+		i += bufferLength*nBuffer;
+	else if (i >= bufferLength*nBuffer)
+		i -= bufferLength*nBuffer;
+	return i;
+}
+
+int Wait()
+{
+
+	LPVOID pAudioPtr1;
+	DWORD audioBytes1;
+	LPVOID pAudioPtr2;
+	DWORD audioBytes2;
+
+	DWORD writePos;
+	DWORD playPos;
+
+
+	result = pDSBuffer->GetCurrentPosition(&playPos, &writePos);
+
+	if (count == 0)
+	{
+		i2 = AdjustPos(writePos);
+		i3 = AdjustPos(i2 + bufferLength);
+	}
+
+	if (playPos < writePos && (i2 < i3 && i3 <= playPos || i2 >= writePos && i2 < i3 || i2 >= writePos && i3 <= playPos) || writePos < playPos && (i2 < i3 && i2 >= writePos && i3 <= playPos))
+	{
+		result = pDSBuffer->Lock(i2, bufferLength, &pAudioPtr1, &audioBytes1, &pAudioPtr2, &audioBytes2, 0);
+
+		for (int i = 0; i < audioBytes1 / 2; i++)
+		{
+			phi += 2 * PI / 48000 * 1000;
+			inp[i] = (short)(10000 * sin(phi));
+		}
+		for (int i = 0; i < audioBytes2 / 2; i++)
+		{
+			phi += 2 * PI / 48000 * 1000;
+			inp[i + audioBytes1 / 2] = (short)(10000 * sin(phi));
+		}
+		memcpy(pAudioPtr1, inp, audioBytes1);
+		memcpy(pAudioPtr2, inp + audioBytes1/2, audioBytes2);
+
+		result = pDSBuffer->Unlock(pAudioPtr1, audioBytes1, pAudioPtr2, audioBytes2);
+
+		i2 = AdjustPos(i2 + bufferLength);
+		i3 = AdjustPos(i3 + bufferLength);
+
+	}
+
+	count++;
+
+	return 0;
+}

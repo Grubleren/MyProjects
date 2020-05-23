@@ -1,0 +1,16 @@
+sol:-write(no),nl,permute([3,2,3],[2,3,4]).
+
+sol1:-write(yes),nl,permute([1,2,3,4,5],[3,2,4,5,1]).
+
+sol2:-write(no),nl,permute(X,[1,2,3]),writelst(X),nl,fail.
+
+sol3:-write(no),nl,permute(X,[1,2,3,4,5,6,7]),fail.
+
+sol4:-write(yes),nl,a('b c§d+&').
+a('b c§d+&').
+
+sol5:-write(no),nl,navn(X),write(X),nl,fail.
+navn('Jens Hee').
+navn('Karen Hee').
+navn('Sofie Hee Thornberg').
+navn('Svend Bræstrup').

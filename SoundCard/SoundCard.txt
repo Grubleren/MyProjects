@@ -1,0 +1,11 @@
+"Version:",1
+"Project Output Name,   Output Directory"
+"CE\SoundCard\bin\release\SoundCard.dll","..\..\Publish\Release\CE\"
+"CE\SoundCardControl\bin\release\SoundCardControl.dll","..\..\Publish\Release\CE\"
+"CE\SoundCardControl-Test\bin\release\SoundCardControl-Test.dll","..\..\Publish\Release\CE\"
+"CE\SoundCard-Test\bin\release\SoundCard-Test.dll","..\..\Publish\Release\CE\"
+"NT\SoundCard\bin\release\SoundCard.dll","..\..\Publish\Release\NT\"
+"NT\SoundCardControl\bin\release\SoundCardControl.dll","..\..\Publish\Release\NT\"
+"NT\SoundCardControl-Test\bin\release\SoundCardControl-Test.dll","..\..\Publish\Release\NT\"
+"NT\SoundCard-Test\bin\release\SoundCard-Test.dll","..\..\Publish\Release\NT\"
+"Nt\SoundCardWin32\release\SoundCardWin32.dll","..\..\Publish\Release\NT\"

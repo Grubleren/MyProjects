@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{213619C1-0D09-411F-A90E-84A5F917C021}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SuffolkMono</RootNamespace>
+    <AssemblyName>SuffolkMono</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Allocator.cs" />
+    <Compile Include="AWeighting.cs" />
+    <Compile Include="BiQuad.cs" />
+    <Compile Include="ButterworthFilter.cs" />
+    <Compile Include="Complex.cs" />
+    <Compile Include="CPBFilterbank.cs" />
+    <Compile Include="CWeighting.cs" />
+    <Compile Include="Detectors.cs" />
+    <Compile Include="Fft.cs" />
+    <Compile Include="FFTClass.cs" />
+    <Compile Include="FilterType.cs" />
+    <Compile Include="Generator.cs" />
+    <Compile Include="IIRFactory.cs" />
+    <Compile Include="Iirfilter.cs" />
+    <Compile Include="ILANCom.cs" />
+    <Compile Include="ISoundCard.cs" />
+    <Compile Include="LANCom.cs" />
+    <Compile Include="LeqDetector.cs" />
+    <Compile Include="LeqDetectorBank.cs" />
+    <Compile Include="Machine.cs" />
+    <Compile Include="OctaveFilterType.cs" />
+    <Compile Include="PeakDetector.cs" />
+    <Compile Include="PeakDetectorBank.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Random.cs" />
+    <Compile Include="Resampling48_51.cs" />
+    <Compile Include="RMSDetector.cs" />
+    <Compile Include="RMSDetectorBank.cs" />
+    <Compile Include="Simulator.cs" />
+    <Compile Include="SoundCard.cs" />
+    <Compile Include="SoundSystem.cs" />
+    <Compile Include="Squarer.cs" />
+    <Compile Include="SquarerBank.cs" />
+    <Compile Include="TcpServer.cs" />
+    <Compile Include="Upsampling.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

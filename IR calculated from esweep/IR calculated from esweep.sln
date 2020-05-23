@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IR calculated from esweep", "IR calculated from esweep\IR calculated from esweep.csproj", "{BF1C149E-E642-4AEB-9E24-66915ED0F200}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BF1C149E-E642-4AEB-9E24-66915ED0F200}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF1C149E-E642-4AEB-9E24-66915ED0F200}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF1C149E-E642-4AEB-9E24-66915ED0F200}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF1C149E-E642-4AEB-9E24-66915ED0F200}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

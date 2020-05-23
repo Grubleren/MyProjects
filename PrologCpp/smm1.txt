@@ -1,0 +1,49 @@
+start:-solution(X,Y,Z,I),writelst(X),nl,writelst(Y),nl,writelst(Z),nl.
+solution([S,E,N,D],[M,O,R,E],[M,O,N,E,Y],I):-
+num(D), 
+num(E), not(eq(E, D)), admis(0,D,E,Y,R1), not(eq(Y, D)), not(eq(Y, E)),
+num(N), not(eq(N,D)), not(eq(N,E)), not(eq(N,Y)),
+num(R), not(eq(R,D)), not(eq(R,E)), not(eq(R,Y)), not(eq(R,N)),admis(R1,N,R,E,R2),
+num(O), not(eq(R,D)), not(eq(O,E)), not(eq(O,Y)), not(eq(O,N)), not(eq(O,R)), admis(R2,E,O,N,R3),
+num(S), not(eq(S,0)), not(eq(S,D)), not(eq(S,E)), not(eq(S,Y)), not(eq(S,N)), not(eq(S,R)), not(eq(S,O)),
+num(M), not(eq(M,0)), not(eq(M,D)), not(eq(M,E)), not(eq(M,Y)), not(eq(M,N)), not(eq(M,R)), not(eq(M,O)), not(eq(M,S)), admis(R3,S,M,O,R4),
+eq(M, R4).
+
+
+admis(0,U1,U2,U3,R):-plus([0,U1],[0,U2],[R,U3]).
+admis(1,U1,U2,U3,R):-plus([0,U1],[0,U2],X),plusone(X,[R,U3]).
+
+plus([0,0],X,X).
+plus(Xm,Y,Zm):-plusone(X,Xm),plus(X,Y,Z),plusone(Z,Zm).
+
+plusone([0,0],[0,1]).
+plusone([0,1],[0,2]).
+plusone([0,2],[0,3]).
+plusone([0,3],[0,4]).
+plusone([0,4],[0,5]).
+plusone([0,5],[0,6]).
+plusone([0,6],[0,7]).
+plusone([0,7],[0,8]).
+plusone([0,8],[0,9]).
+plusone([0,9],[1,0]).
+plusone([1,0],[1,1]).
+plusone([1,1],[1,2]).
+plusone([1,2],[1,3]).
+plusone([1,3],[1,4]).
+plusone([1,4],[1,5]).
+plusone([1,5],[1,6]).
+plusone([1,6],[1,7]).
+plusone([1,7],[1,8]).
+plusone([1,8],[1,9]).
+
+num(0).
+num(1).
+num(2).
+num(3).
+num(4).
+num(5).
+num(6).
+num(7).
+num(8).
+num(9).
+

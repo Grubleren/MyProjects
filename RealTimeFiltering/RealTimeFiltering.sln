@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8D1307AA-00F0-4149-BD8A-FC7433FCB8F9}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RealTimeFiltering", "RealTimeFiltering\RealTimeFiltering.vcxproj", "{F4E34193-6ED4-493D-BAA2-A05FC9C10A93}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F4E34193-6ED4-493D-BAA2-A05FC9C10A93}.Debug|Win32.ActiveCfg = Debug|Win32
+		{F4E34193-6ED4-493D-BAA2-A05FC9C10A93}.Debug|Win32.Build.0 = Debug|Win32
+		{F4E34193-6ED4-493D-BAA2-A05FC9C10A93}.Release|Win32.ActiveCfg = Release|Win32
+		{F4E34193-6ED4-493D-BAA2-A05FC9C10A93}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
