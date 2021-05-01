@@ -79,7 +79,7 @@ namespace SubroutineAnalysis
             masterOffset = 0x400000;
 
             StreamReader stream = new StreamReader("c:/users/jhee/FE/programcopy.txt");
-            StreamReader streamFunctions = new StreamReader("c:/users/jhee/FE/binexp2.all");
+            StreamReader streamFunctions = new StreamReader("c:/users/jhee/FE/binexp3.all");
             StreamWriter streamOut = new StreamWriter("c:/users/jhee/FE/subanalysis.txt");
             TextWriter textWriter = streamOut;// Console.Out;
             List<EntryPoint> entryPoints = new List<EntryPoint>();

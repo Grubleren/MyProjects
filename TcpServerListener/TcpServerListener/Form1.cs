@@ -19,19 +19,25 @@ namespace TcpServerListener
         {
            
 
-            TcpListener listener = new TcpListener(IPAddress.Any, 7913);
+            TcpListener listener = new TcpListener(IPAddress.Any, 7912);
             listener.Start();
             TcpClient client = listener.AcceptTcpClient();
             NetworkStream stream = client.GetStream();
             BinaryReader reader = new BinaryReader(stream);
-            FileStream fileStream = new FileStream("c:/users/jhee/dd.pdf", FileMode.Create, FileAccess.Write);
+            FileStream fileStream = new FileStream("c:/users/jhee/output1.mpeg", FileMode.Create, FileAccess.Write);
             BinaryWriter writer = new BinaryWriter(fileStream);
-
-            for (int i = 0; i < 10000000; i++)
+            try
             {
-                byte b = reader.ReadByte();
-                writer.Write(b);
-                writer.Flush();
+                for (int i = 0; i < 10000000; i++)
+                {
+                    byte b = reader.ReadByte();
+                    writer.Write(b);
+                    writer.Flush();
+                }
+            }
+            catch(Exception e1)
+            {
+                Console.WriteLine(e1.Message);
             }
 
             writer.Close();

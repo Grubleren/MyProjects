@@ -150,6 +150,23 @@ namespace JH.Applications
             writer.Write((uint)(size));                     // "data" chunck size
         }
 
+        public void UpdateWaveHeader(BinaryWriter writer, int fileSize, short noChannels)
+        {
+            UpdateWaveHeader(writer, fileSize, 16, noChannels);
+        }
+
+        public void UpdateWaveHeader(BinaryWriter writer, int fileSize, short bitsPerSample, short noChannels)
+        {
+            short blockAllign = (short)(noChannels * bitsPerSample / 8);
+            int dataLength = (fileSize - 44) / blockAllign;
+            int size = blockAllign * dataLength;
+
+            writer.BaseStream.Seek(4, SeekOrigin.Begin);
+            writer.Write(36 + size);                        // Total file size - 8, (Header length - 8 = 36)
+            writer.BaseStream.Seek(40, SeekOrigin.Begin);
+            writer.Write((uint)(size));                     // "data" chunck size
+        }
+
         public void AddSweepChunck(BinaryWriter writer)
         {
             SaveSweepChunck(writer, sweepType, sweepTime, sweepStart, sweepStop, beta);

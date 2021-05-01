@@ -13,14 +13,14 @@ namespace JH.Applications
         {
             nSources = 3;
             nLayer = 3;
-            nRow = 8;
+            nRow = 16;
             nResults = 1;
 
             AllocateNN();
             InitNN();
             while (true)
             {
-                LearnNN(10000, LearnVectorFormTriangle);
+                LearnNN(100, LearnVectorFormTriangle);
                 TestFormTriangle();
             }
 

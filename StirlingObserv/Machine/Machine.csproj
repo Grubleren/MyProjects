@@ -23,21 +23,18 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AxGCXLib">
-      <HintPath>..\..\Publish\AxGCXLib.dll</HintPath>
-    </Reference>
-    <Reference Include="BKDATALIBLib">
-      <HintPath>..\..\Publish\BKDATALIBLib.dll</HintPath>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
+    <Reference Include="AxInterop.GCXLib">
+      <HintPath>..\..\Publish\AxInterop.GCXLib.dll</HintPath>
     </Reference>
     <Reference Include="ButterworthFilter">
       <HintPath>..\..\Publish\ButterworthFilter.dll</HintPath>
@@ -48,10 +45,9 @@
     <Reference Include="FilterBank">
       <HintPath>..\..\Publish\FilterBank.dll</HintPath>
     </Reference>
-    <Reference Include="GCXLib, Version=2.1.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-      <HintPath>..\..\Publish\GCXLib.dll</HintPath>
+    <Reference Include="Interop.BKDATALIBLib">
+      <HintPath>..\..\Publish\Interop.BKDATALIBLib.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
     <Reference Include="IPPWrapper, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -267,6 +263,15 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <COMReference Include="GCXLib">
+      <Guid>{04766391-532B-11D4-AACB-009027BE3322}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>1</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
     <COMReference Include="stdole">
       <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
       <VersionMajor>2</VersionMajor>

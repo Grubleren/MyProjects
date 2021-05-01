@@ -1,0 +1,1 @@
+for /d /r . %%d in (bin,obj,debug,release,sdf,.vs,ncb) do @if exist "%%d" rd /s/q "%%d"

@@ -23,16 +23,15 @@ namespace TcpClientListener
         private void Go()
         {
             TcpClient client = new TcpClient();
-            client.Connect("192.168.0.9", 7913);
+            client.Connect("192.168.0.8", 7911);
             NetworkStream stream = client.GetStream();
             BinaryReader reader = new BinaryReader(stream);
             FileStream fileStream = new FileStream("c:/users/jhee/stream.raw", FileMode.Create, FileAccess.Write);
             BinaryWriter writer = new BinaryWriter(fileStream);
-            
-            for (int i = 0; i < 48000*2*100; i++)
+            byte[] b = new byte[2000000];
+            for (int i = 0; i < 100000; i++)
             {
-                    short data = reader.ReadInt16();
-                    writer.Write(data);
+                b = reader.ReadBytes(2000000);
             }
             writer.Close();
             reader.Close();

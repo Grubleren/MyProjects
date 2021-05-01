@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.27825.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RedTop", "RedTop.vcproj", "{56AF0C15-07B4-4FF9-A655-1CCC69B26106}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{56AF0C15-07B4-4FF9-A655-1CCC69B26106}.Debug|Win32.ActiveCfg = Debug|Win32
+		{56AF0C15-07B4-4FF9-A655-1CCC69B26106}.Debug|Win32.Build.0 = Debug|Win32
+		{56AF0C15-07B4-4FF9-A655-1CCC69B26106}.Release|Win32.ActiveCfg = Release|Win32
+		{56AF0C15-07B4-4FF9-A655-1CCC69B26106}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {15D3BA50-3E8A-4491-964A-EF7A25407F6B}
+	EndGlobalSection
+EndGlobal

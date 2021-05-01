@@ -4,11 +4,17 @@ namespace JH.Applications
 {
     public unsafe class IIR
     {
-        IppState ippState;
+        struct IIRState
+        {
+            public IntPtr state;
+            public IntPtr pBuffer;
+            public IntPtr pDlyLine;
+        }
+
+        IIRState ippState = new IIRState();
 
         public IIR()
         {
-            ippState.State = IntPtr.Zero;
         }
 
         public void Init(BiQuad[] biQuads, int noBiQuads)
@@ -27,22 +33,31 @@ namespace JH.Applications
 
             fixed (double* pTabVals = tabVals)
             {
-                IppWrapper.ippsIIRInitAlloc_BiQuad_64f(ref ippState, pTabVals, noBiQuads, null);
+                Status status;
+                int pBufferSize;
+                status = IppWrapper.ippsIIRGetStateSize_BiQuad_64f(noBiQuads, out pBufferSize);
+                ippState.pBuffer = IppWrapper.ippsMalloc_8u(pBufferSize*8);
+                ippState.pDlyLine = IppWrapper.ippsMalloc_8u(2 * tabVals.Length*8);
+                IppWrapper.ippsZero_8u(ippState.pDlyLine, 2 * tabVals.Length*8);
+                status = IppWrapper.ippsIIRInit_BiQuad_64f(ref ippState.state, pTabVals, noBiQuads, ippState.pDlyLine, ippState.pBuffer);
             }
         }
 
         public void Free()
         {
-            IppWrapper.ippsIIRFree_64f(ippState);
+            IppWrapper.ippsFree(ippState.state);
+            IppWrapper.ippsFree(ippState.pBuffer);
         }
 
         public void Iir(double[] inData, double[] outData)
         {
+                Status status;
+
             fixed (double* pSrc = inData)
             {
                 fixed (double* pDest = outData)
                 {
-                    IppWrapper.ippsIIR_64f(pSrc, pDest, inData.Length, ippState);
+                    status =IppWrapper.ippsIIR_64f(pSrc, pDest, inData.Length, ippState.state);
                 }
             }
         }

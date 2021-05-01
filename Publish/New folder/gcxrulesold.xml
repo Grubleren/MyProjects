@@ -1,0 +1,777 @@
+<gcxDocument version="19.002">
+	<!-- List of display states. Each one can be answered yes or no -->
+	<!-- Reserved build-in query tag names: -->
+	<!--	DisplayName - will test the contain/equal attribute value against the current display name -->
+	<!--	AppTitle    - will test the contain/equal attribute value against the current application title -->
+	<!--	UserName    - will test the contain/equal attribute value against the current user login name -->
+	<!--	UserData    - will lookup 'attr' in the usermap and test the contain/equal attribute value against it -->
+	<!--	ProcName    - will test the contain/equal attribute value against the current process name -->
+	<!--	First       - will be true only if we are applying the rules to the very first function -->
+	<!--	True        - will always be true -->
+	<!--	False       - will always be false. sameas <True negation="1"/>   -->
+	<!--  -->
+	<!-- List of BKData attribute queries. Each one can be answered yes or no -->
+	<queries>
+		<SQ1 group="Header Information" attr="title" equal="Stationary Loudness"/>
+		<SQ2 group="Header Information" attr="title" equal="Sharpness"/>
+		<SQ3 group="Header Information" attr="title" equal="Non-Stationary Loudness"/>
+		<SQ4 group="Header Information" attr="title" equal="Statistical Loudness"/>
+		<SQ5 group="Header Information" attr="title" equal="Roughness"/>
+		<SQ6 group="Header Information" attr="title" equal="Impulsiveness"/>
+		<SQ7 group="Header Information" attr="title" equal="Combined Metrics"/>
+		<SQ8 group="Header Information" attr="title" equal="Fluctuation Strength"/>
+		<SQ9 group="Header Information" attr="title" equal="Articulation Index"/>
+		<SQ10 group="Header Information" attr="title" equal="Psychoacoustic Annoyance"/>
+		<SQ combine="SQ1 OR SQ2 OR SQ3 OR SQ4 OR SQ5 OR SQ6 OR SQ7 OR SQ8 OR SQ9 OR SQ10"/>
+		<AcousticSig1 group="Function" attr="unit" contain="Pa"/>
+		<AcousticSig2 groupType="BKSignalAttributeGroup" attr="unit" contain="Pa"/>
+		<AcousticSig3 group="Header Information" attr="function" contain="Velocity"/>
+		<AcousticSig combine="AcousticSig1 OR AcousticSig2 OR AcousticSig3"/>
+		<VibrationSig1 group="Function" attr="unit" contain="m/s^2"/>
+		<VibrationSig2 groupType="BKSignalAttributeGroup" attr="unit" contain="m/s^2"/>
+		<VibrationSig combine="VibrationSig1 OR VibrationSig2"/>
+		<AuxiliarySig group="Analyzer" attr="analyzer" equal="Aux Logger"/>
+		<TachoSig group="Input 1" attr="amplitudeUnit" contain="RPM"/>
+		<SpeedSig group="Input 1" attr="amplitudeUnit" contain="km/h"/>
+		<Intensity1 group="Buffers" attr="function" contain="Intensity"/>
+		<Intensity2 group="Buffers" attr="title" contain="Intensity"/>
+		<Intensity3 group="Header Information" attr="function" contain="Intensity"/>
+		<Intensity4 group="Header Information" attr="title" contain="Intensity"/>
+		<Intensity combine="Intensity1 OR Intensity2 OR Intensity3 OR Intensity4"/>
+		<Density group="Header Information" attr="function" contain="Density"/>
+		<SoundPower group="Buffers" attr="function" contain="Sound Power"/>
+		<TransmissionLoss1 group="Application" attr="name" equal="Transmission Loss"/>
+		<TransmissionLoss2 group="Buffers" attr="title" contain="TLn"/>
+		<TransmissionLoss3 group="Buffers" attr="title" equal="alpha n a"/>
+		<TransmissionLoss4 group="Buffers" attr="title" equal="alpha n d"/>
+		<TransmissionLoss5 group="Buffers" attr="title" equal="alpha n h"/>
+		<TransmissionLoss6 combine="TransmissionLoss1 AND TransmissionLoss3"/>
+		<TransmissionLoss7 combine="TransmissionLoss1 AND TransmissionLoss4"/>
+		<TransmissionLoss8 combine="TransmissionLoss1 AND TransmissionLoss5"/>
+		<TransmissionLoss100 combine="TransmissionLoss1 AND TransmissionLoss2"/>
+		<TransmissionLoss200 combine="TransmissionLoss6 OR TransmissionLoss7 OR TransmissionLoss8"/>
+		<XOneSized group="BKData" attr="xSize" equal="1"/>
+		<ZOneSized group="BKData" attr="zSize" equal="1"/>
+		<XSized group="BKData" attr="xSize" gt="6"/>
+		<ZSized group="BKData" attr="zSize" gt="6"/>
+		<Multi combine="XSized and ZSized"/>
+		<XSizedBig group="BKData" attr="xSize" gt="20"/>
+		<ZSizedBig group="BKData" attr="zSize" gt="20"/>
+		<MultiBig combine="XSizedBig and ZSizedBig"/>
+		<OctaveAxis group="BKDataAxis" attr="axisType" equal="Octave"/>
+		<NOctaveAxis combine="not OctaveAxis"/>
+		<ISOAxis group="BKDataAxis" attr="axisType" equal="ISO"/>
+		<FFTAnalyzer group="Analyzer" attr="analyzer" contain="FFT"/>
+		<Order group="BKDataAxis" attr="unit" equal="Order"/>
+		<NOrder combine="not Order"/>
+		<TimeAxis group="BKDataAxis" attr="unit" equal="s"/>
+		<TimeDomain group="Function" attr="domain" equal="Time"/>
+		<Time combine="TimeAxis OR TimeDomain"/>
+		<FFT combine="FFTAnalyzer and NOrder"/>
+		<NFFT combine="not FFT"/>
+		<FFTLinear combine="FFT and NOctaveAxis"/>
+		<CPB1 group="Analyzer" attr="name" contain="CPB"/>
+		<CPB2 group="Analyzer" attr="analyzer" contain="CPB"/>
+		<CPB combine="CPB1 or CPB2"/>
+		<NCPB combine="not CPB"/>
+		<Complex combine="Multi and NFFT"/>
+		<Complex2 combine="FFT and NCPB"/>
+		<Coherence group="Buffers" attr="function" contain="Coherence"/>
+		<Percentage groupType="BKSignalAttributeGroup" attr="amplitudeUnit" equal="%"/>
+		<Slice groupType="BKFunctionAttributeGroup" attr="slice" equal="1"/>
+		<Frequency groupType="BKFunctionAttributeGroup" attr="domain" equal="Frequency"/>
+		<Level group="Buffers" attr="function" equal="Level"/>
+		<UnitW groupType="BKFunctionAttributeGroup" attr="unit" contain="W"/>
+		<UnitJ groupType="BKFunctionAttributeGroup" attr="unit" contain="J"/>
+		<UnitSab groupType="BKFunctionAttributeGroup" attr="unit" contain="Sab"/>
+		<Energy combine="UnitW or UnitJ"/>
+		<UnitRatio1 groupType="BKFunctionAttributeGroup" attr="unit" equal="Pa/V"/>
+		<UnitRatio2 groupType="BKFunctionAttributeGroup" attr="unit" equal="V/V"/>
+		<UnitRatio3 groupType="BKFunctionAttributeGroup" attr="unit" equal="Pa/Pa"/>
+		<UnitRatio4 groupType="BKFunctionAttributeGroup" attr="unit" equal="V/Pa"/>
+		<UnitRatio combine="UnitRatio1 or UnitRatio2 or UnitRatio3 or UnitRatio4"/>
+		<CanDoLoudness combine="UnitRatio and Frequency"/>
+		<Cepstrum group="Buffers" attr="function" contain="Cepstrum"/>
+		<PassBySPL group="Buffers" attr="title" contain="SPL vs Position"/>
+		<PassBySPLtime group="Buffers" attr="title" contain="SPL vs Time"/>
+		<PassBySpeed group="Input 1" attr="name" contain="Vehicle Speed"/>
+		<PassByRPM group="Input 1" attr="name" contain="Engine Speed"/>
+		<PassByRun1b group="MetaData" attr="Run no" equal="1"/>
+		<PassByRun1a group="Buffers" attr="title" contain="Run 1"/>
+		<PassByRun1 combine="PassByRun1a or PassByRun1b"/>
+		<PassByRun2a group="Buffers" attr="title" contain="Run 2"/>
+		<PassByRun2b group="MetaData" attr="Run no" equal="2"/>
+		<PassByRun2 combine="PassByRun2a or PassByRun2b"/>
+		<PassByRun3a group="Buffers" attr="title" contain="Run 3"/>
+		<PassByRun3b group="MetaData" attr="Run no" equal="3"/>
+		<PassByRun3 combine="PassByRun3a or PassByRun3b"/>
+		<PassByRun4a group="Buffers" attr="title" contain="Run 4"/>
+		<PassByRun4b group="MetaData" attr="Run no" equal="4"/>
+		<PassByRun4 combine="PassByRun4a or PassByRun4b"/>
+		<PoleInfo group="Buffers" attr="subTitle" contain="POLEINFO:"/>
+		<Complexity group="Buffers" attr="function" contain="Complexity"/>
+		<AbsorptionCoefficient groupType="BKBuffersAttributeGroup" attr="title" contain="Absorption Coefficient"/>
+		<NotAbsorptionCoefficient combine="not AbsorptionCoefficient"/>
+		<FRF1 group="Buffers" attr="function" contain="Frequency Response"/>
+		<FRF combine="FRF1 and NotAbsorptionCoefficient"/>
+		<CrossSpectrum group="Buffers" attr="function" equal="Cross-spectrum"/>
+		<NonOctaveCrossSpectrum combine="CrossSpectrum and NOctaveAxis"/>
+		<Orbit group="Buffers" attr="function" contain="Orbit"/>
+		<ShockResponseSpectrum group="Buffers" attr="function" contain="ShockResponseSpectrum"/>
+	</queries>
+	<!-- list of settings (defined as cookies) -->
+	<settings>
+		<TagSpeed_kmperh>
+			<gcxFunction>
+				<Calculator TagVectorX="Average Speed - Tacho1( km/h )"/>
+			</gcxFunction>
+		</TagSpeed_kmperh>
+		<Readout1>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Cursor values" isUserText="1" bold="1"/>
+					<attr name="X: " unit="xAxis" key="1"/>
+					<attr name="Y: " unit="yAxis" key="2"/>
+					<attr name="y: " unit="yAxis" key="32"/>
+					<attr name="Z: " unit="zAxis" key="3"/>
+				</DISPSETUP>
+			</READOUT>
+		</Readout1>
+		<Readout2>
+			<READOUT>
+				<DISPSETUP>
+					<attr name=" " isUserText="1"/>
+					<attr name="Status" isUserText="1" bold="1"/>
+					<attr name=" " attrName="dateTime" groupName="Status" groupType="BKIndexStatusAttributeGroup" dir="2"/>
+				</DISPSETUP>
+			</READOUT>
+		</Readout2>
+		<!-- example of setting the dB reference here to 0.001 -->
+		<dBRef_1m>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginDB">
+							<Parameter name="DB Reference" vtType="VT_BSTR" value="0.001" hidden="0"/>
+							<Parameter name="IsPower" vtType="VT_BSTR" value="No" hidden="1"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</dBRef_1m>
+		<!--Passby Section-->
+		<!--ColorLineStyle for Run 1 = Red (#FF0000), Linewidth = Light, Style(=1) = Solid-->
+		<PassByColor1>
+			<gcxFunction color="16711680" linestyle="0" linewidth="2"/>
+		</PassByColor1>
+		<!--ColorLineStyle for Run 2 = Blue (#0000FF), Linewidth(2) = Light, Style(=1) = Dash-->
+		<PassByColor2>
+			<gcxFunction color="256" linestyle="1" linewidth="2"/>
+		</PassByColor2>
+		<!--ColorLineStyle for Run 3 = Magenta(#FF00FF), Linewidth(2) = Light, Style(=3) = Dash-Dot-->
+		<PassByColor3>
+			<gcxFunction color="16711935" linestyle="3" linewidth="2"/>
+		</PassByColor3>
+		<!--ColorLineStyle for Run 4 = DarkMagenta (#8B008B), Linewidth(2)= Light, Style(=4) = Dash-Dot-Dot-->
+		<PassByColor4>
+			<gcxFunction color="9109643" linestyle="4" linewidth="2"/>
+		</PassByColor4>
+		<!-- PassByVehicleSpeed-->
+		<!-- will set the Auxiliary Scaling to km/h and the axis to position-->
+		<PassByVehicleSpeed>
+			<gcxFunction>
+				<Calculator TagVectorX="Position">
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="PassBySpeed.DataPlugin">
+							<Parameter name="Auxiliary Scaling" vtType="VT_BSTR" value="km/h" scaling=""/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</PassByVehicleSpeed>
+		<PassByRPMSpeed>
+			<gcxFunction>
+				<Calculator TagVectorX="Position"/>
+			</gcxFunction>
+		</PassByRPMSpeed>
+		<PassByVehicleSpeedCount>
+			<gcxFunction>
+				<Calculator TagVectorX="Count Vehicle Speed Signal">
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="PassBySpeed.DataPlugin">
+							<Parameter name="Auxiliary Scaling" vtType="VT_BSTR" value="km/h" scaling=""/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</PassByVehicleSpeedCount>
+		<PassByRPMSpeedCount>
+			<gcxFunction>
+				<Calculator TagVectorX="Count Vehicle Speed Signal"/>
+			</gcxFunction>
+		</PassByRPMSpeedCount>
+		<PassByPosition>
+			<gcxFunction>
+				<Calculator TagVectorX="Position">
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="PassBySpeed.DataPlugin"/>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</PassByPosition>
+		<!-- setting the y axis type-->
+		<!-- valid type values are: -->
+		<!-- Linear     : 0 -->
+		<!-- Logaritmic : 1 -->
+		<!-- Octave     : 2 (only valid for x-axis)-->
+		<!-- Reserved1  : 3 (dont use) -->
+		<!-- Reserved2  : 4 (dont use) -->
+		<!-- dB         : 5 (only valid for y-axis)-->
+		<LinYAxis>
+			<YAXIS type="0"/>
+		</LinYAxis>
+		<LogYAxis>
+			<YAXIS type="1"/>
+		</LogYAxis>
+		<dBYAxis>
+			<YAXIS type="5"/>
+		</dBYAxis>
+		<!-- Bode plot: Set phase in bottom sub viewport (default phase on top) -->
+		<BodePhaseAtBottom>
+			<view name="Default area" secondaryViewportAtBottom_IfPhase="1"/>
+		</BodePhaseAtBottom>
+		<!-- Bode plot: Set percentage for top sub viewport (default 33%) -->
+		<BodePercentageTopSubViewport>
+			<view name="Default area" percentageTopSubviewport_IfPhase="50"/>
+		</BodePercentageTopSubViewport>
+		<!-- Co-Quad plot: Set imaginary on top (default real on top) -->
+		<CoQuadImaginaryOnTop>
+			<view name="Default area" secondaryViewportAtBottom="0"/>
+		</CoQuadImaginaryOnTop>
+		<!-- Co-Quad plot: Percentage for top sub viewport (default 50%) -->
+		<CoQuadPercentageTopSubViewport>
+			<view name="Default area" percentageTopSubviewport="33"/>
+		</CoQuadPercentageTopSubViewport>
+		<!-- example of setting the y axis range-->
+		<Range01 run="2">
+			<YAXIS min="0.0" max="1.0"/>
+		</Range01>
+		<Range80 run="2">
+			<YAXIS range="8.0" scale="10"/>
+		</Range80>
+		<!-- example of locking the y axis minimum-->
+		<LockRange run="2">
+			<YAXIS lockMin="1"/>
+		</LockRange>
+		<LockRangeMax run="2">
+			<YAXIS lockMax="1"/>
+		</LockRangeMax>
+		<!-- example of un-locking the y axis minimum-->
+		<UnlockRange run="2">
+			<YAXIS lockMin="0"/>
+		</UnlockRange>
+		<!-- setting the x axis type-->
+		<LinXAxis>
+			<XAXIS type="0"/>
+		</LinXAxis>
+		<LogXAxis>
+			<XAXIS type="1"/>
+		</LogXAxis>
+		<OctXAxis>
+			<XAXIS type="2"/>
+		</OctXAxis>
+		<!-- setting render styles-->
+		<Bars>
+			<gcxFunction render="Bar"/>
+		</Bars>
+		<Lines>
+			<gcxFunction render="Line"/>
+		</Lines>
+		<Curve>
+			<gcxFunction render="Curve"/>
+		</Curve>
+		<FilledCurve>
+			<gcxFunction render="Filled curve"/>
+		</FilledCurve>
+		<Step>
+			<gcxFunction render="Step"/>
+		</Step>
+		<Contour>
+			<gcxFunction render="Contour Plot"/>
+		</Contour>
+		<StabilityDiagram>
+			<gcxFunction render="Stability Diagram"/>
+		</StabilityDiagram>
+		<ComplexityDiagram>
+			<gcxFunction render="Complexity Plot"/>
+		</ComplexityDiagram>
+		<SuperSlice>
+			<gcxFunction render="Super slice">
+				<SuperSlice size="6">
+					<attr color="255, 0, 0" linestyle="0" linewidth="1"/>
+					<attr color="0, 192, 0" linestyle="0" linewidth="1"/>
+					<attr color="0, 0, 255" linestyle="0" linewidth="1"/>
+					<attr color="224, 224, 0" linestyle="0" linewidth="1"/>
+					<attr color="255, 0, 255" linestyle="0" linewidth="1"/>
+					<attr color="0, 224, 224" linestyle="0" linewidth="1"/>
+				</SuperSlice>
+			</gcxFunction>
+		</SuperSlice>
+		<!-- example of setting the spectral unit to PWR-->
+		<Pwr>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginSpectralUnit">
+							<Parameter name="Unit" vtType="VT_BSTR" value="PWR" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Pwr>
+		<!-- example of setting the spectral unit to RMS-->
+		<Rms>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginSpectralUnit">
+							<Parameter name="Unit" vtType="VT_BSTR" value="RMS" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Rms>
+		<!--  example of setting the spectral unit to Peak-->
+		<Peak>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginSpectralUnit">
+							<Parameter name="Unit" vtType="VT_BSTR" value="Peak" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Peak>
+		<!-- example of setting the coordinate to Real-->
+		<Real>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginCoordinate">
+							<Parameter name="Coordinate" vtType="VT_BSTR" value="Real" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Real>
+		<!-- example of setting the coordinate to Imaginary-->
+		<Imaginary>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginCoordinate">
+							<Parameter name="Coordinate" vtType="VT_BSTR" value="Imaginary" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Imaginary>
+		<!-- example of setting the coordinate to Magnitude-->
+		<Magnitude>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginCoordinate">
+							<Parameter name="Coordinate" vtType="VT_BSTR" value="Magnitude" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Magnitude>
+		<Phase>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginCoordinate">
+							<Parameter name="Coordinate" vtType="VT_BSTR" value="Phase" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</Phase>
+		<UnwrappedPhase>
+			<gcxFunction>
+				<Calculator>
+					<BKDataPlugins>
+						<BKDataPlugin ProgID="BKDataStandardPlugins.BKDataPluginCoordinate">
+							<Parameter name="Coordinate" vtType="VT_BSTR" value="Unwrapped Phase" hidden="0"/>
+						</BKDataPlugin>
+					</BKDataPlugins>
+				</Calculator>
+			</gcxFunction>
+		</UnwrappedPhase>
+		<ImperialUnits>
+			<gcxfunction>
+				<Calculator>
+					<Bkdataplugins>
+						<Bkdataplugin progid="BKDataStandardPlugins.BKDataPluginUnit">
+							<Parameter name="Unit System" vttype="VT_BSTR" value="Imperial" hidden="0"/>
+						</Bkdataplugin>
+					</Bkdataplugins>
+				</Calculator>
+			</gcxfunction>
+		</ImperialUnits>
+		<SIunits>
+			<gcxfunction>
+				<calculator>
+					<bkdataplugins>
+						<bkdataplugin progid="BKDataStandardPlugins.BKDataPluginUnit">
+							<parameter name="Unit System" vttype="VT_BSTR" value="SI" hidden="0"/>
+						</bkdataplugin>
+					</bkdataplugins>
+				</calculator>
+			</gcxfunction>
+		</SIunits>
+		<RelativeTimeOnXAxis>
+			<gcxFunction>
+				<Calculator TagVectorX="Relative time"/>
+			</gcxFunction>
+		</RelativeTimeOnXAxis>
+		<AbsoluteTimeOnXAxis>
+			<gcxFunction>
+				<Calculator TagVectorX="Absolute time"/>
+			</gcxFunction>
+		</AbsoluteTimeOnXAxis>
+		<PassBySPLRangeSetXPosition>
+			<gcxFunction>
+				<Calculator TagVectorX="Position"/>
+			</gcxFunction>
+		</PassBySPLRangeSetXPosition>
+		<PassBySPLRangeSetXCount>
+			<gcxFunction>
+				<Calculator TagVectorX="Count Vehicle Speed Signal"/>
+			</gcxFunction>
+		</PassBySPLRangeSetXCount>
+		<PassBySPLRangeSetY run="2">
+			<YAXIS type="5" tickstep="5" fixticks="1" min="0" maxabs="0.2" range="2" scale="20" useNice="1" lockMin="0" lockMax="0"/>
+		</PassBySPLRangeSetY>
+	</settings>
+	<!-- List of build-in defined actions (all default run 2)-->
+	<!--  -->
+	<!-- AutoscaleX -->
+	<!-- AutoscaleY -->
+	<!-- AutoscaleZ -->
+	<!-- AutoscaleAll -->
+	<!-- ComplexDisabled -->
+	<!-- ComplexBodePlot -->
+	<!-- ComplexCoQuadPlot -->
+	<!-- ComplexNyquistPlot -->
+	<!-- DeleteAllFunctions -->
+	<!-- Break -->
+	<!-- AllowCursor [param]-->
+	<!-- ClearReadout -->
+	<!-- MessageBox [param]-->
+	<!-- -->
+	<!-- List of rules. The rule tag name must be a query - if query succeeds (yes) the below settings are applied-->
+	<rules>
+		<Always>
+			<ComplexDisabled/>
+			<LinXAxis/>
+			<LogYAxis/>
+			<AutoscaleX/>
+			<AutoscaleY/>
+			<Readout1/>
+			<AllowCursor param="Main"/>
+			<AllowCursor param="Delta"/>
+			<AllowCursor param="Sideband"/>
+			<AllowCursor param="Harmonic"/>
+			<AllowCursor param="Reference"/>
+			<AllowCursor param="Marker1"/>
+			<AllowCursor param="Marker2"/>
+			<AllowCursor param="Level"/>
+			<AllowCursor param="TagCursor"/>
+		</Always>
+		<FRF>
+			<ComplexBodePlot/>
+			<Magnitude/>
+			<LogYAxis/>
+			<!-- Specific layouts can be created for the complex plots -->
+			<!--BodePhaseAtBottom /-->
+			<!--BodePercentageTopSubViewport /-->
+			<!--CoQuadImaginaryOnTop /-->
+			<!--CoQuadPercentageTopSubViewport /-->
+		</FRF>
+		<NonOctaveCrossSpectrum>
+			<ComplexBodePlot/>
+			<Magnitude/>
+			<LogYAxis/>
+		</NonOctaveCrossSpectrum>
+		<AcousticSig>
+			<dBYAxis/>
+		</AcousticSig>
+		<TachoSig>
+			<LinYAxis/>
+		</TachoSig>
+		<SpeedSig>
+			<LinYAxis/>
+		</SpeedSig>
+		<AuxiliarySig>
+			<LinYAxis/>
+		</AuxiliarySig>
+		<Percentage>
+			<LinYAxis/>
+		</Percentage>
+		<Time>
+			<LinYAxis/>
+		</Time>
+		<TransmissionLoss100>
+			<dBYAxis/>
+		</TransmissionLoss100>
+		<TransmissionLoss200>
+			<Pwr/>
+			<LinYAxis/>
+			<Range01/>
+		</TransmissionLoss200>
+		<AbsorptionCoefficient>
+			<LinYAxis/>
+		</AbsorptionCoefficient>
+		<SQ>
+			<LinYAxis/>
+		</SQ>
+		<Intensity>
+			<dBYAxis/>
+			<Bars/>
+			<Pwr/>
+		</Intensity>
+		<Density>
+			<dBYAxis/>
+			<Bars/>
+			<Pwr/>
+		</Density>
+		<SoundPower>
+			<dBYAxis/>
+		</SoundPower>
+		<Multi>
+			<AutoscaleZ/>
+		</Multi>
+		<OctaveAxis>
+			<OctXAxis/>
+			<Step/>
+		</OctaveAxis>
+		<!-- To show the first octave function as bars
+		<OctaveAxis>
+            <First>
+                <Bars/>
+            </First>
+		</OctaveAxis>
+		-->
+		<ISOAxis>
+			<OctXAxis/>
+		</ISOAxis>
+		<Energy>
+			<Pwr/>
+		</Energy>
+		<Coherence>
+			<LinYAxis/>
+			<Pwr/>
+		</Coherence>
+		<FFTLinear>
+			<LinXAxis/>
+		</FFTLinear>
+		<MultiBig>
+			<Contour/>
+		</MultiBig>
+		<Slice>
+			<ZSized>
+				<XOneSized negation="1">
+					<SuperSlice/>
+				</XOneSized>
+			</ZSized>
+		</Slice>
+		<UnitSab>
+			<LinYAxis/>
+			<Step/>
+		</UnitSab>
+		<Level>
+			<Magnitude/>
+		</Level>
+		<PassBySPL>
+			<!-- Set X and Y-axis-->
+			<PassBySPLRangeSetY/>
+			<PassBySPLRangeSetXPosition/>
+			<PassBySPLRangeSetXCount/>
+		</PassBySPL>
+		<PassBySPLtime>
+			<!-- Set Y-axis -->
+			<PassBySPLRangeSetY/>
+		</PassBySPLtime>
+		<PassBySpeed>
+			<PassByVehicleSpeed/>
+			<PassByVehicleSpeedCount/>
+		</PassBySpeed>
+		<PassByRPM>
+			<PassByRPMSpeed/>
+			<PassByRPMSpeedCount/>
+		</PassByRPM>
+		<PassByRun1>
+			<PassByColor1/>
+		</PassByRun1>
+		<PassByRun2>
+			<PassByColor2/>
+		</PassByRun2>
+		<PassByRun3>
+			<PassByColor3/>
+		</PassByRun3>
+		<PassByRun4>
+			<PassByColor4/>
+		</PassByRun4>
+		<CanDoLoudness>
+			<AllowCursor param="Loudness"/>
+		</CanDoLoudness>
+		<DisplayName contain="Magnitude">
+			<Magnitude/>
+		</DisplayName>
+		<DisplayName contain="Phase">
+			<LinYAxis/>
+			<Phase/>
+		</DisplayName>
+		<Cepstrum>
+			<Magnitude/>
+		</Cepstrum>
+		<UserData attr="Coordinate" contain="Magnitude">
+			<Magnitude/>
+		</UserData>
+		<UserData attr="Coordinate" contain="Phase">
+			<Phase/>
+			<LinYAxis/>
+		</UserData>
+		<UserData attr="Coordinate" contain="Unwrapped Phase">
+			<UnwrappedPhase/>
+			<LinYAxis/>
+		</UserData>
+		<UserData attr="Coordinate" contain="Real">
+			<Real/>
+		</UserData>
+		<UserData attr="Coordinate" contain="Imaginary">
+			<Imaginary/>
+		</UserData>
+		<PoleInfo>
+			<StabilityDiagram/>
+		</PoleInfo>
+		<Complexity>
+			<ComplexityDiagram/>
+		</Complexity>
+		<Orbit>
+			<ComplexNyquistPlot/>
+		</Orbit>
+		<ShockResponseSpectrum>
+			<LogXAxis/>
+			<LogYAxis/>
+			<ImperialUnits/>
+		</ShockResponseSpectrum>
+	</rules>
+	<!-- when applying cursors (setting them visible) - apply this readout layout aswell -->
+	<!-- if external calculations is applied - calculation progids are defined here too -->
+	<!-- this links different readout layouts with the different types of cursors -->
+	<cursors>
+		<Main>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Cursor values" isUserText="1" bold="1"/>
+					<attr name="X: " attrName="MainValue_X" unit="xAxis" key="1"/>
+					<attr name="Y: " attrName="MainValue_Y" unit="yAxis" key="2"/>
+					<attr name="y: " attrName="MainValue_Y" unit="yAxis" key="32"/>
+					<attr name="Z: " attrName="MainValue_Z" unit="zAxis" key="3"/>
+				</DISPSETUP>
+			</READOUT>
+		</Main>
+		<Delta>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Delta Cursor" isUserText="1" bold="1"/>
+					<attr name="Start: " unit="xAxis" key="4"/>
+					<attr name="Stop: " unit="xAxis" key="5"/>
+					<attr name="Center: " unit="xAxis" key="6"/>
+					<attr name="Width: " unit="xAxis" key="7"/>
+					<attr name="Delta: " unit="query" attrName="Delta" groupName="CursorCalculations"/>
+					<attr name="Total: " unit="query" attrName="Total" groupName="CursorCalculations"/>
+					<attr name="Delta/Total: " unit="query" attrName="Delta/Total" groupName="CursorCalculations"/>
+				</DISPSETUP>
+			</READOUT>
+		</Delta>
+		<Harmonic>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Harmonic Cursor" isUserText="1" bold="1"/>
+					<attr name="Fundamental: " unit="xAxis" key="18"/>
+				</DISPSETUP>
+			</READOUT>
+		</Harmonic>
+		<Sideband>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Sideband Cursor" isUserText="1" bold="1"/>
+					<attr name="Center: " unit="xAxis" key="19"/>
+					<attr name="Width: " unit="xAxis" key="20"/>
+				</DISPSETUP>
+			</READOUT>
+		</Sideband>
+		<Order>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Order Cursor" isUserText="1" bold="1"/>
+					<attr name="Start: " unit="Order" attrName="Order" groupName="Cursors"/>
+					<attr name="Step: " unit="Order(s)" attrName="OrderStep" groupName="Cursors"/>
+				</DISPSETUP>
+			</READOUT>
+		</Order>
+		<Reference>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Reference Cursor" isUserText="1" bold="1"/>
+					<attr name="X: " unit="xAxis" key="8"/>
+					<attr name="Y: " unit="yAxis" key="9"/>
+				</DISPSETUP>
+			</READOUT>
+		</Reference>
+		<Marker1>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Marker 1" isUserText="1" bold="1"/>
+					<attr name="X: " unit="xAxis" key="16"/>
+				</DISPSETUP>
+			</READOUT>
+		</Marker1>
+		<Marker2>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Marker 2" isUserText="1" bold="1"/>
+					<attr name="X: " unit="xAxis" key="17"/>
+				</DISPSETUP>
+			</READOUT>
+		</Marker2>
+		<TagCursor>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Tag Cursor" isUserText="1" bold="1"/>
+					<attr name="Tag Values:" unit="" key="33"/>
+				</DISPSETUP>
+			</READOUT>
+		</TagCursor>
+		<Loudness>
+			<READOUT>
+				<DISPSETUP>
+					<attr name="Telecom Loudness" isUserText="1" bold="1"/>
+					<attr name="SLR = " attrName="SLR" groupName="CursorCalculations"/>
+					<attr name="RLR = " attrName="RLR" groupName="CursorCalculations"/>
+					<attr name="STMR = " attrName="STMR" groupName="CursorCalculations"/>
+					<attr name="LSTR = " attrName="LSTR" groupName="CursorCalculations"/>
+					<attr name="TOLR = " attrName="TOLR" groupName="CursorCalculations"/>
+					<attr name="ROLR = " attrName="ROLR" groupName="CursorCalculations"/>
+					<attr name="SOLR = " attrName="SOLR" groupName="CursorCalculations"/>
+				</DISPSETUP>
+			</READOUT>
+		</Loudness>
+	</cursors>
+</gcxDocument>

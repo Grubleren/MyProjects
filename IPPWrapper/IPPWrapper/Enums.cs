@@ -2,11 +2,6 @@ using System;
 
 namespace JH.Applications
 {
-    public struct IppState
-    {
-        public IntPtr State;
-    }
-
     public enum FFTFactor
     {
         IPP_FFT_DIV_FWD_BY_N = 1,

@@ -156,6 +156,7 @@
             this.Controls.Add(this.button1);
             this.Name = "RTG";
             this.Text = "Form1";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.RTG_Closing);
             this.ResumeLayout(false);
             this.PerformLayout();
 

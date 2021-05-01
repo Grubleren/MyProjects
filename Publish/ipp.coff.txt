@@ -1,0 +1,5 @@
+LIBRARY ipps-7.0.dll
+EXPORTS
+ippsFFTInitAlloc_C_64fc@16 @490
+ippsFFTFree_C_64fc@4 @410
+ippsFFTFwd_CToC_64fc_I@12 @431

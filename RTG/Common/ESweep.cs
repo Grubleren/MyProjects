@@ -14,8 +14,8 @@ namespace JH.Applications
             double beta = Math.Log(f1 / f0) / T;
             phi = 0;
             delta = Math.Exp(beta / fs);
-            phi0 = -2 * Math.PI * f0 / beta * (1 - delta);
-            dPhi = 2 * Math.PI * f0 / beta;
+            phi0 = -2 * Math.PI * f0 / beta;
+            dPhi = phi0 * (1 - delta);
             elapsedTime = 0;
         }
 
@@ -24,8 +24,8 @@ namespace JH.Applications
             for (int n = 0; n < nData; n++)
             {
                 short data = (short)(20000 * Math.Sin(phi));
-                dPhi *= delta;
-                phi = dPhi + phi0;
+                phi *= delta;
+                phi += dPhi;
                 ToStereoBuffer(data, n);
                 UpdataElapsedTime();
             }

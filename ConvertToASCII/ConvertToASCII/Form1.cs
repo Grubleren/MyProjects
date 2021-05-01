@@ -11,6 +11,9 @@ namespace ConvertToASCII
 {
     public partial class Form1 : Form
     {
+        private string initialDirectory;
+        private int noBytes = 2;
+
         public Form1()
         {
             InitializeComponent();
@@ -74,8 +77,6 @@ namespace ConvertToASCII
             noBytes = int.Parse(listBox1.Text);
         }
 
-        private string initialDirectory;
-        private int noBytes = 1;
 
     }
 }

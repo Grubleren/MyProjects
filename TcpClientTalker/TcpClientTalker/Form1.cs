@@ -16,7 +16,7 @@ namespace TcpClientTalker
         private void Form1_Load(object sender, EventArgs e)
         {
             TcpClient client = new TcpClient();
-            client.Connect("10.42.0.1", 7913);
+            client.Connect("192.168.0.12", 7912);
             NetworkStream stream = client.GetStream();
             BinaryWriter writer = new BinaryWriter(stream);
             BinaryReader red = new BinaryReader(stream);

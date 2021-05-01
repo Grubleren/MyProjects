@@ -29,23 +29,23 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AxGCXLib">
-      <HintPath>..\..\Publish\AxGCXLib.dll</HintPath>
-    </Reference>
-    <Reference Include="BKDATALIBLib">
-      <HintPath>..\..\Publish\BKDATALIBLib.dll</HintPath>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
+    <Reference Include="AxInterop.GCXLib">
+      <HintPath>..\..\Publish\AxInterop.GCXLib.dll</HintPath>
     </Reference>
     <Reference Include="DisplayComponent, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\Publish\DisplayComponent.dll</HintPath>
     </Reference>
-    <Reference Include="GCXLib">
-      <HintPath>..\..\Publish\GCXLib.dll</HintPath>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
+    <Reference Include="Interop.BKDATALIBLib">
+      <HintPath>..\..\Publish\Interop.BKDATALIBLib.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Interop.GCXLib">
+      <HintPath>..\..\Publish\Interop.GCXLib.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
     </Reference>
     <Reference Include="IPPWrapper, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

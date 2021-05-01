@@ -163,7 +163,7 @@ namespace JH.Applications
                             return;
                     }
                     axisDescriptor = (AxisDescriptor)data.dataElements[0].descriptors[0];
-                    if (data.dataElements[0].descriptors.Count > 1)
+                    if (data.dataElements[0].descriptors.Count > 1 && data.dataElements[0].descriptors[1] is ScaleDescriptor)
                         scaleDescriptor = (ScaleDescriptor)data.dataElements[0].descriptors[1];
 
                     UpdateGraph();

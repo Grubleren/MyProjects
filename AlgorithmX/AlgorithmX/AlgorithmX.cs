@@ -210,17 +210,19 @@ namespace JH.Applications
 
                 //h.r.l = h;
                 //h.l.r = h;
-
-                //result.Remove(n.x);
+                //Console.WriteLine("Result begin");
+                //foreach (int e in result)
+                //    Console.WriteLine(e);
+                //Console.WriteLine("Result end");
+                
+                //result.Remove(n.ny);
 
                 //if (callBack != null)
-                //    callBack(n.x, false);
+                //    callBack(n.ny, false);
 
-                //bool retval = false;
+                //return Search(n.d);
 
-                bool retval = true;
-
-                return retval; // Header row is empty, solution found, we are happy
+                return true; // Header row is empty, solution found, we are happy
             }
 
             int min = int.MaxValue;

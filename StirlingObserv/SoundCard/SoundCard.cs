@@ -10,12 +10,14 @@ namespace JH.Applications
         SoundCardSetup setup;
         double[][] outputData;
         SoundCardDelegate callBack;
+        object monitor;
 
         public SoundCard(SoundCardDelegate callBack)
         {
             output = new DataObject();
             setup = new SoundCardSetup();
             this.callBack = callBack;
+            monitor = new object();
         }
 
         public void Compute()
@@ -32,10 +34,10 @@ namespace JH.Applications
                             status = Wait(pBuffer);
                     }
 
-                   // Console.WriteLine(status);
-                    for (int j = 0; j < setup.nChannels;j++ )
+                    // Console.WriteLine(status);
+                    for (int j = 0; j < setup.nChannels; j++)
                         for (int i = 0; i < setup.length; i++)
-                            outputData[j][i] = buffer[setup.nChannels * i+j] * setup.sesitivity;
+                            outputData[j][i] = buffer[setup.nChannels * i + j] * setup.sesitivity;
 
                     if (!setup.paused)
                         TraverseSubscribers();
@@ -46,24 +48,21 @@ namespace JH.Applications
             }
             catch
             {
-                lock (this)
-                {
-                    foreach (IObserver<DataObject> subscriber in subscribers)
-                        subscriber.OnError(new Exception(ToString()));
-                }
+                Monitor.Enter(monitor);
+                foreach (IObserver<DataObject> subscriber in subscribers)
+                    subscriber.OnError(new Exception(ToString()));
+                Monitor.Exit(monitor);
             }
         }
 
         public override void Reset()
         {
-            lock (this)
-            {
-                buffer = new short[setup.length * setup.nChannels];
+            Monitor.TryEnter(monitor);
+            buffer = new short[setup.length * setup.nChannels];
 
-                Stop();
-                callBack(Start(setup.nChannels, setup.length, setup.samplingFrequency));
-
-            }
+            Stop();
+            callBack(Start(setup.nChannels, setup.length, setup.samplingFrequency));
+            Monitor.Exit(monitor);
         }
 
         public override ISetup Settings
@@ -94,11 +93,11 @@ namespace JH.Applications
             }
         }
 
-        [DllImport("PlayerRecorderWin32.dll", CallingConvention = CallingConvention.Cdecl)]
+        [DllImport("PlayerRecorder1Win32.dll", CallingConvention = CallingConvention.Cdecl)]
         static extern bool Start(int nChannels, int bufferlength, int fs);
-        [DllImport("PlayerRecorderWin32.dll", CallingConvention = CallingConvention.Cdecl)]
+        [DllImport("PlayerRecorder1Win32.dll", CallingConvention = CallingConvention.Cdecl)]
         static extern void Stop();
-        [DllImport("PlayerRecorderWin32.dll", CallingConvention = CallingConvention.Cdecl)]
+        [DllImport("PlayerRecorder1Win32.dll", CallingConvention = CallingConvention.Cdecl)]
         static extern int Wait(short* pBuffer);
     }
 

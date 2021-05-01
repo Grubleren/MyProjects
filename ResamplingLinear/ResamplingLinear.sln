@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ResamplingLinear", "ResamplingLinear\ResamplingLinear.csproj", "{39F6FF17-ACDD-4DC4-909A-DFAEF09BE912}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{39F6FF17-ACDD-4DC4-909A-DFAEF09BE912}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39F6FF17-ACDD-4DC4-909A-DFAEF09BE912}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39F6FF17-ACDD-4DC4-909A-DFAEF09BE912}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39F6FF17-ACDD-4DC4-909A-DFAEF09BE912}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EB6D9361-69DF-4F1F-A584-900A3655D50A}
+	EndGlobalSection
+EndGlobal

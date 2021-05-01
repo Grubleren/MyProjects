@@ -38,8 +38,8 @@ namespace JH.Applications
                 V += inputNodes[i].output * W[i];
             V -= B;
             output = Sig(V);
-         
-            sumDev = 0;
+
+             sumDev = 0;
 
         }
 
@@ -62,17 +62,17 @@ namespace JH.Applications
         double dx0 = 1;
         public double Sig(double x)
         {
-            if (layer <1 )
+            if (layer <2 )
                  return (x > x0) ? (x-x0)*dx0 : 0;
-                if (x < -10)
+            if (x < -10)
                 return 0;
             return 1 / (1 + Math.Exp(-x));
         }
         public double dSig(double x)
         {
-            if (layer < 1)
+            if (layer < 2)
                 return (x > x0) ? dx0 : 0;
-                if (x < -10)
+            if (x < -10)
                 return 0;
             return Math.Exp(-x) / Math.Pow(1 + Math.Exp(-x), 2);
         }

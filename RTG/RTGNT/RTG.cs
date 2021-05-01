@@ -2,6 +2,7 @@
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.IO;
 
 namespace JH.Applications
 {
@@ -72,21 +73,25 @@ namespace JH.Applications
 
         void Go()
         {
+            FileStream stream = new FileStream("C:/users/jhee/RTG.raw", FileMode.Create, FileAccess.Write);
+            BinaryWriter writer = new BinaryWriter(stream);
             while (generator.Running)
             {
                 buffer = generator.GenerateNextBuffer();
+                writer.Write(buffer, 0, buffer.Length);
                 if(generator.Running)
                     player.Play(buffer.Length, buffer);
 
             }
 
             player.StopPlayer();
+            stream.Close();
             running = false;
         }
 
         public void StopPlaying(object sender, EventArgs e)
         {
-            if (!generator.Running)
+            if (generator == null || !generator.Running)
                 return;
 
             generator.Running = false;
@@ -94,6 +99,11 @@ namespace JH.Applications
 
         [DllImport("winmm.dll", EntryPoint = "waveOutSetVolume", SetLastError = true)]
         public static extern int WaveOutSetVolume(IntPtr hwo, uint dwVolume);
+
+        private void RTG_Closing(object sender, EventArgs e)
+        {
+            StopPlaying(null, null);
+        }
 
 
     }

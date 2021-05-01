@@ -21,7 +21,7 @@ namespace FE
         int memSize;
         bool enter;
         bool listing = false;
-        bool programListing = true;
+        bool programListing = false;
         TextWriter streamWriter = new StreamWriter("c:/users/jhee/FE/fe.txt");
         string text = "";
         char xx = (char)0;
@@ -31,7 +31,7 @@ namespace FE
         public Form1()
         {
             InitializeComponent();
-            label1.Text = "";
+            textBox2.Text = "";
             textWriter =          Console.Out;
 
         }
@@ -132,7 +132,7 @@ namespace FE
                 for (int i = 0; i < 64; i++)
                     REGS[i] = 0;
 
-                FileStream fp = new FileStream("C:/users/jhee/fe/new_image.dat", FileMode.Open, FileAccess.Read);
+                FileStream fp = new FileStream("C:/users/jhee/downloads/disk.img", FileMode.Open, FileAccess.Read);
                 BinaryReader reader = new BinaryReader(fp);
 
                 diskSize = (int)fp.Length;
@@ -231,12 +231,7 @@ namespace FE
                         case "DV":  //OP_DIV;
                             if (REGS[r2] != 0)
                             {
-                                int res = REGS[r1] / REGS[r2];
-                                if (REGS[r1] > 0 && REGS[r2] < 0 || REGS[r1] < 0 && REGS[r2] > 0)
-                                {
-                                    res--;
-
-                                }
+                                int res = (int)((uint)REGS[r1] / (uint)REGS[r2]);
                                 REGS[r0] = res;
                             }
                             else
@@ -272,8 +267,8 @@ namespace FE
                             if (textCounter == 0)
                                 while (!enter)
                                     Thread.Sleep(100);
-
-                            if (textCounter < textBox1.Text.Length)
+                            int len = textBox1.Text.Length;
+                            if (textCounter < len)
                             {
                                 REGS[r0] = textBox1.Text[textCounter];
 
@@ -281,8 +276,11 @@ namespace FE
                             else
                             {
                                 REGS[r0] = 10;
-                                Invoke(new Action(() => { label1.Text += textBox1.Text + '\n' + '\n'; }));
-                            }
+                                Invoke(new Action(() =>
+                                {
+                                    textBox2.Text += textBox1.Text + "\r\n\r\n"; textBox1.Text = "";}));
+                                textCounter = -1;
+                                }
 
                             enter = false;
                             textCounter++;
@@ -309,8 +307,9 @@ namespace FE
                             //            }
                             //if (REGS[r0] == 107)
                             //    listing = true;
-
-                            Invoke(new Action(() => label1.Text += (char)REGS[r0]));
+                            char c1 = (char)REGS[r0];
+                            string s1 = "" + c1;
+                            Invoke(new Action(() => textBox2.Text += REGS[r0]==10?"\r\n":s1));
                             //            Console.Write("{0:c}", (char)REGS[r0]);
                             nnr += 4;
                             if (programListing) textWriter.WriteLine("{6:00000}  {7}  Print r{0:00}                   {3,9:00000000}  {4,9:00000000}  {5,9:00000000}", r0, r1, r2, REGS[r0], REGS[r1], REGS[r2], pc, opcodes[opcode]);
@@ -345,7 +344,7 @@ namespace FE
                             if (programListing) textWriter.WriteLine("{6:00000}  {7}  Write to DISK: r{1:00}  r{0:00}    {3,9:00000000}  {4,9:00000000}  {5,9:00000000}", r0, r1, r2, REGS[r0], REGS[r1], REGS[r2], pc, opcodes[opcode]);
                             break;
                         case "HT":  //OP_HALT;
-                            Invoke(new Action(() => label1.Text += "HALT" + '\n'));
+                            Invoke(new Action(() => textBox2.Text += "HALT" + "\r\n"));
                             FileStream s = new FileStream("c:/users/jhee/FE/feresult.dat", FileMode.Create, FileAccess.Write);
                             BinaryWriter w = new BinaryWriter(s);
                             for (int i = 0; i < memSize; i++)

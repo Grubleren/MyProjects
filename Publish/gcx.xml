@@ -1,0 +1,44 @@
+<GCXProfile version="1.0" autocreated="12-11-01 11:27:08" rulesMode="1" rightClickMode="2" clipboardTextFormat="2">
+	<CALCULATORPLUGINS loaddefaults="1">
+		<pi clsid="BKDataSQPlugins.BKDataPluginLoudnessLevel"/>
+	</CALCULATORPLUGINS>
+	<QPAGESITE visible="0" stayOpen="0" posX="100" posY="100" landscape="0"/><READOUTSPLITTER lastPosition="76.1364"/><LASTRENDER name="Curve"/><LASTCURSORPAGE index="0"/><GCXCTRL graphLayers="1" frame="0"><COLORMAP><BACKGROUND gradient="0" name="white" name2="black"/></COLORMAP><OPTIONMAP><MULTIGRAPH type="0" check="1" state="0"/><DUALYAXES check="1" state="0"/><RIGHTCLICKMENUS check="1" state="0"/></OPTIONMAP></GCXCTRL><BACKGROUNDPICTURE name="" enabled="0"/><FONT lfHeight="-13" lfWidth="0" lfEscapement="0" lfOrientation="0" lfWeight="100" lfItalic="0" lfUnderline="0" lfStrikeOut="0" lfCharSet="0" lfOutPrecision="3" lfClipPrecision="2" lfQuality="1" lfPitchAndFamily="34" lfFaceName="Tahoma"/><GRAPH_GDI viewports="1"><COLORMAP><BACKGROUND gradient="0" name="white" name2="black"/><GRID gradient="0" name="silver" name2="black"/><FUNCTION1 gradient="0" name="red" name2="black"/><FUNCTION2 gradient="0" name="blue" name2="black"/><FUNCTION3 gradient="0" rgb="0,147,0" name2="black"/><FUNCTION4 gradient="0" rgb="255,104,32" name2="black"/><FUNCTION5 gradient="0" name="gold" name2="black"/><FUNCTION6 gradient="0" name="black" name2="black"/><MAINCURSOR gradient="0" rgb="72,0,72" name2="black"/><GRIDMINOR name="lavender" name2="black" gradient="0"/><DELTACURSOR name="yellow" name2="black" gradient="0"/><REFCURSOR name="forestgreen" name2="black" gradient="0"/><MARKCURSOR1 name="coral" name2="black" gradient="0"/><MARKCURSOR2 name="orangered" name2="black" gradient="0"/><HARMONICCURSOR name="firebrick" name2="black" gradient="0"/></COLORMAP><OPTIONMAP><horizontalCursor type="0" check="1" state="0"/><horizontalGrid type="0" check="1" state="0"/><verticalGrid type="0" check="1" state="0"/><enableCompress type="0" check="0" state="0"/><clickZoom type="0" check="0" state="0"/><horizontalMinorGrid check="0" state="0"/><verticalMinorGrid check="0" state="0"/><autoscaleFunction check="1" state="0"/><borderLine check="0" state="0"/><enableCompressSolidFill check="0" state="0"/><patternDeltaCursor check="0" state="0"/><dualColorFilledStep check="0" state="0"/><stepFillDifference check="0" state="0"/></OPTIONMAP><VIEWPORTMAP><view0 state="16" header="0" static="static text"/></VIEWPORTMAP></GRAPH_GDI><HEADER><COLORMAP><TEXT color="0" color2="0" gradient="0"/></COLORMAP></HEADER><XAXIS numDigits="3" trailingZeros="0" numFormat="1"><COLORMAP><TEXT gradient="0" name="black" name2="black"/><TICKS gradient="0" name="black" name2="black"/></COLORMAP><OPTIONMAP><minorTicks check="0" state="0"/><reduceTicks check="0" state="0"/></OPTIONMAP></XAXIS><YAXIS numDigits="3" trailingZeros="0" numFormat="1"><COLORMAP><TEXT gradient="0" name="black" name2="black"/><TICKS gradient="0" name="black" name2="black"/></COLORMAP><OPTIONMAP><minorTicks check="0" state="0"/><reduceTicks check="0" state="0"/><overloadText check="1" state="0"/></OPTIONMAP></YAXIS><TITLE><COLORMAP><TEXT color="0" color2="0" gradient="0"/></COLORMAP></TITLE><OVERALL><COLORMAP><TEXT gradient="0" name="black" name2="black"/><TICKS gradient="0" name="black" name2="black"/></COLORMAP><OPTIONMAP><OVERALLOPT type="0" check="1" state="0"/></OPTIONMAP></OVERALL><READOUT><COLORMAP><BACKGROUND gradient="0" name="white" name2="black"/><TEXT gradient="0" name="black" name2="black"/></COLORMAP><OPTIONMAP><splitterAnimation type="0" check="0" state="0"/><liveSplitter check="1" state="0"/></OPTIONMAP></READOUT><LEGEND><COLORMAP><TEXT color="0" color2="0" gradient="0"/><BACKGROUND color="16119285" color2="0" gradient="0"/><BORDER color="12623485" color2="0" gradient="0"/></COLORMAP><OPTIONMAP><LEGENDOPT type="0" check="1" state="0"/></OPTIONMAP></LEGEND><LASTCURSORACTIVE name="Main"/><GRAPH_D3D><COLORMAP><LEFTSIDE color="255" color2="0" gradient="0"/><BACKSIDE color="255" color2="0" gradient="0"/><FLOOR color="255" color2="0" gradient="0"/><ROOF color="65535" color2="0" gradient="0"/></COLORMAP></GRAPH_D3D><COOKIES path="C:\Documents and Settings\All Users\Application Data\Bruel and Kjaer\Pulse Data Manager\User Settings"/>
+	<WATERFALL><COLORMAP><BACKGROUND color="0" color2="0" gradient="0"/><BACKSIDE color="16711680" color2="0" gradient="0"/><LEFTSIDE color="65280" color2="0" gradient="0"/><FLOOR color="255" color2="0" gradient="0"/><ROOF color="65535" color2="0" gradient="0"/><AXISTEXT color="65535" color2="0" gradient="0"/><CURSOR color="65535" color2="0" gradient="0"/></COLORMAP></WATERFALL><SMARTDEFS><criteria guid="{BD3D0386-094A-42fb-8E36-48B22CE63BF8}" readOnly="1" stockItem="1">
+			<query attrName="analyzer" groupName="Analyzer" groupType="" operator="contain" value="CPB"/>
+		</criteria><criteria guid="{9FDC4B1E-DA3E-4007-AC54-37B58A2A6400}" readOnly="1" stockItem="1">
+			<query attrName="analyzer" groupName="Analyzer" groupType="" operator="contain" value="FFT"/>
+		</criteria><criteria guid="{68E152D2-B11B-40ef-86C6-420097118892}" readOnly="1" allwaysTrue="1" stockItem="1"/><rule name="CPB rule" active="1" criteria="{BD3D0386-094A-42FB-8E36-48B22CE63BF8}" readOnly="1" stockItem="1">
+			<gcxCookie>
+				<gcxData>
+					<XAXIS type="2"/>
+					<YAXIS type="5"/>
+					<GRAPH_GDI viewports="1">
+						<gcxFunction color="255" color2="0" render="Step" viewPort="Default area" ommitColors="1"/>
+					</GRAPH_GDI>
+				</gcxData>
+			</gcxCookie>
+		</rule>
+		<rule name="FFT rule" active="1" criteria="{9FDC4B1E-DA3E-4007-AC54-37B58A2A6400}" readOnly="1" stockItem="1">
+			<gcxCookie>
+				<gcxData>
+					<XAXIS type="0"/>
+					<YAXIS type="5"/>
+					<GRAPH_GDI viewports="1">
+						<gcxFunction color="255" color2="0" render="Curve" viewPort="Default area" ommitColors="1"/>
+					</GRAPH_GDI>
+				</gcxData>
+			</gcxCookie>
+		</rule>
+		<rule name="default rule" active="1" criteria="{68E152D2-B11B-40EF-86C6-420097118892}" readOnly="1" stockItem="1">
+			<gcxCookie>
+				<gcxData>
+					<XAXIS type="0"/>
+					<YAXIS type="5"/>
+					<GRAPH_GDI viewports="1">
+						<gcxFunction color="255" color2="0" render="Curve" viewPort="Default area" ommitColors="1"/>
+					</GRAPH_GDI>
+				</gcxData>
+			</gcxCookie>
+		</rule>
+	</SMARTDEFS><COLORPICKER mode="2"/><LASTATTRDLGPOS left="587" top="269" right="1007" bottom="680"/><YAXIS_2 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_3 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_4 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_5 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_RIGHT1 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_RIGHT2 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_RIGHT3 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_RIGHT4 numDigits="3" trailingZeros="0" numFormat="1"/><YAXIS_RIGHT5 numDigits="3" trailingZeros="0" numFormat="1"/><ZAXIS numDigits="3" trailingZeros="0" numFormat="1"><COLORMAP><TEXT name="black" name2="black" gradient="0"/><TICKS name="black" name2="black" gradient="0"/></COLORMAP><OPTIONMAP><minorTicks check="0" state="0"/><reduceTicks check="0" state="0"/></OPTIONMAP></ZAXIS><ZAXIS_2 numDigits="3" trailingZeros="0" numFormat="1"/><ZAXIS_3 numDigits="3" trailingZeros="0" numFormat="1"/><ZAXIS_4 numDigits="3" trailingZeros="0" numFormat="1"/><ZAXIS_5 numDigits="3" trailingZeros="0" numFormat="1"/><GCXDROP maxDrops="10" allSections="0"/><FIXEDLAYOUT><layout name="New Layout" id="{30CD7BDE-CC5B-4BD3-8D81-1E30A46806EA}" areas="1" scaleX="1.95" scaleY="0.572438"><width axis="2000" graph="6000" right="1000" readout="3000"/><height title="1000" axis="3000"><graph1 header="0" grid="6000"/></height></layout>
+	</FIXEDLAYOUT></GCXProfile>

@@ -8,6 +8,7 @@ namespace JH.Applications
         public double[] Y;
         public Node[] inputNodes;
         int expected;
+        int[] exp;
         public int nW;
 
         public Terminal(int nW)
@@ -23,19 +24,34 @@ namespace JH.Applications
             for (int i = 0; i < nW; i++)
             {
                 Y[i] = inputNodes[i].output;
+        //        Console.WriteLine(Y[i]);
             }
         }
         public void Update()
         {
+            int ln = 1;
+            int le = 0;
+            while (ln < exp.Length)
+            {
+                ln <<= 1;
+                le++;
+            }
             for (int i = 0; i < nW; i++)
             {
-                inputNodes[i].sumDev = 2 * (Y[i] - (expected == i ? 1 : 0));
+                int j = i % le;
+                int k = i / le;
+                int e = (exp[k] & (1 << j)) > 0 ? 1 : 0;
+                inputNodes[i].sumDev = 2 * (Y[i] - e);
             }
         }
 
         public void SetExpected(int expected)
         {
             this.expected = expected;
+        }
+        public void SetExpected(int[] exp)
+        {
+            this.exp = exp;
         }
     }
 

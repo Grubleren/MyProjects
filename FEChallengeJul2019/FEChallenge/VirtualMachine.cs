@@ -101,7 +101,7 @@ namespace JH.Applications
             int stackOffset;
             int imageOffset;
 
-            int testNumber = 2;
+            int testNumber = 4;
             switch (testNumber)
             {
                 case 0:
@@ -147,6 +147,17 @@ namespace JH.Applications
                     sizeData = 316;
                     diskOffsetBss = 106812;
                     sizeBss = 3524;
+                    break;
+                case 4:
+                    image = userProfile + "/fe/binexp1";
+                    diskOffsetRoData = 0;
+                    sizeRoData = 0;
+                    diskOffsetText = 0x1000;
+                    sizeText = 3196;
+                    diskOffsetData = 0;
+                    sizeData = 0;
+                    diskOffsetBss = 0;
+                    sizeBss = 0;
                     break;
                 default:
                     image = userProfile + "/fe/img.dat";

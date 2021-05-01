@@ -30,12 +30,12 @@ namespace JH.Applications
         public Form1()
         {
             InitializeComponent();
-            random = new JH.Applications.Random(1);
+            random = new JH.Applications.Random();
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            Thread thread = new Thread(new ThreadStart(RunMNIST));
+            Thread thread = new Thread(new ThreadStart(RunDistance));
             thread.Start();
         }
 
@@ -87,7 +87,7 @@ namespace JH.Applications
             for (int i = 0; i < nLayer; i++)
                 for (int j = 0; j < nodes[i].Length; j++)
                 {
-                    nodes[i][j].B = 0 * (random.RandomGauss());
+                    nodes[i][j].B = 1 * (random.RandomGauss());
                     for (int k = 0; k < nodes[i][j].nW; k++)
                     {
                         nodes[i][j].W[k] = 0.01 * (random.RandomGauss());

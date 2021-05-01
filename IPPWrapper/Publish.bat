@@ -30,4 +30,4 @@ goto :eof
   goto :eof   
         
 :Err     
-   Exit 1
+   pause

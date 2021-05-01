@@ -15,7 +15,7 @@ namespace JH.Applications
         double S = (f1 - f0) / T;
             phi = 0;
             delta0 = 2 * Math.PI * S / fs / fs;
-            delta = Math.PI * S / fs / fs + 2 * Math.PI * f0 / fs;
+            delta = -Math.PI * S / fs / fs + 2 * Math.PI * f0 / fs;
             elapsedTime = 0;
         }
 

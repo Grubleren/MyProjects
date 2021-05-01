@@ -16,11 +16,11 @@ namespace JH.Applications
             int N = 1 << M;
 
             FFT fft = new FFT();
-            fft.Init(M,FFTFactor.IPP_FFT_DIV_INV_BY_N);
+            fft.Init(M, FFTFactor.IPP_FFT_DIV_INV_BY_N);
 
             Complex[] data = new Complex[N];
 
-            int F = 1;
+            int F = 10;
 
             for (int i = 0; i < N; i++)
             {
@@ -32,8 +32,8 @@ namespace JH.Applications
 
             label1.Text = string.Format("{0:0.0000}", data[F].re);
             label2.Text = string.Format("{0:0.0000}", data[F].im);
-            label3.Text = string.Format("{0:0.0000}", data[N-F].re);
-            label4.Text = string.Format("{0:0.0000}", data[N-F].im);
+            label3.Text = string.Format("{0:0.0000}", data[N - F].re);
+            label4.Text = string.Format("{0:0.0000}", data[N - F].im);
 
             fft.Free();
         }
@@ -45,7 +45,7 @@ namespace JH.Applications
             double K = 0.1;
             biQuads[0].b0 = K;
             biQuads[0].a0 = 1;
-            biQuads[0].a1 = K-1;
+            biQuads[0].a1 = K - 1;
 
             IIR iir = new IIR();
             iir.Init(biQuads, noBiQuads);
@@ -54,12 +54,27 @@ namespace JH.Applications
             double[] inData = new double[dataLength];
             double[] outData = new double[dataLength];
 
-            for (int i= 0; i < inData.Length; i++)
+            for (int i = 0; i < inData.Length; i++)
                 inData[i] = 1;
 
             iir.Iir(inData, outData);
 
             iir.Free();
+
+
+            FIR fir = new FIR();
+
+            double[] tabsVals = new double[] { 1, 1, 1};
+
+            fir.Init(tabsVals, tabsVals.Length);
+
+
+            for (int i = 0; i < inData.Length; i++)
+                inData[i] = 1;
+
+            fir.Fir(inData, outData, dataLength);
+
+            fir.Free();
         }
     }
 }

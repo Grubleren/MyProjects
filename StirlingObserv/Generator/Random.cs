@@ -29,7 +29,7 @@ namespace JH.Applications
         /// </summary>
         private void rnd()
         {
-            for (int j = 0; j < 16; j++)
+            for (int j = 0; j < 32; j++)
             {
                 uint s1 = (r ^ (r >> 3)) & 0x1;
                 r >>= 1;
